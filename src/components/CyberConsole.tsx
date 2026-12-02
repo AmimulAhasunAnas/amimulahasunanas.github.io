@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Terminal } from "lucide-react";
-import { Reveal } from "./CyberComponents";
+import { Reveal, useInView, usePrefersReducedMotion } from "./CyberComponents";
 
-/* A quiet terminal strip — a nod to the SOC floor, kept as a content card. */
+/* A quiet terminal strip — a nod to the SOC floor, kept as a content card.
+   Lines type in sequence when scrolled into view (static under reduced motion). */
 
 const LINES = [
   { prompt: "siem@soc:~$", text: "tail -f /var/log/detections.log" },
@@ -11,11 +13,53 @@ const LINES = [
   { text: "[..]  Watching for the next adversary move", tone: "dim" },
 ] as const;
 
+function useTypedLines(active: boolean, reduced: boolean) {
+  const [shown, setShown] = useState<number[]>(LINES.map(() => 0));
+
+  useEffect(() => {
+    if (!active) return;
+    if (reduced) {
+      setShown(LINES.map((l) => l.text.length));
+      return;
+    }
+    let line = 0;
+    let char = 0;
+    let timer = 0;
+    const step = () => {
+      if (line >= LINES.length) return;
+      char += 1;
+      const currentLine = line;
+      const currentChar = char;
+      setShown((prev) => {
+        const next = [...prev];
+        next[currentLine] = currentChar;
+        return next;
+      });
+      if (char >= LINES[line].text.length) {
+        line += 1;
+        char = 0;
+        timer = window.setTimeout(step, 260);
+      } else {
+        timer = window.setTimeout(step, 14);
+      }
+    };
+    timer = window.setTimeout(step, 250);
+    return () => window.clearTimeout(timer);
+  }, [active, reduced]);
+
+  return shown;
+}
+
 export default function ConsoleStrip() {
+  const { ref, visible } = useInView<HTMLDivElement>();
+  const reduced = usePrefersReducedMotion();
+  const shown = useTypedLines(visible, reduced);
+  const activeLine = shown.findIndex((n, i) => n < LINES[i].text.length);
+
   return (
     <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
       <Reveal>
-        <div className="terminal-card">
+        <div className="terminal-card" ref={ref}>
           <div className="terminal-head">
             <span className="terminal-dot bg-[#ff5f57]" aria-hidden />
             <span className="terminal-dot bg-[#febc2e]" aria-hidden />
@@ -25,18 +69,23 @@ export default function ConsoleStrip() {
               soc-console
             </span>
           </div>
-          <div className="space-y-1.5 px-5 py-5 font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
-            {LINES.map((line, i) =>
-              "prompt" in line ? (
-                <p key={i} className="text-fg">
-                  <span className="text-accent">{line.prompt}</span> {line.text}
+          <div className="min-h-[132px] space-y-1.5 px-5 py-5 font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
+            {LINES.map((line, i) => {
+              const text = line.text.slice(0, shown[i]);
+              const typing = i === activeLine;
+              if ("prompt" in line) {
+                return (
+                  <p key={i} className={`text-fg ${typing ? "caret" : ""}`}>
+                    <span className="text-accent">{line.prompt}</span> {text}
+                  </p>
+                );
+              }
+              return (
+                <p key={i} className={`${line.tone === "ok" ? "text-fg-2" : "text-fg-3"} ${typing ? "caret" : ""}`}>
+                  {text}
                 </p>
-              ) : (
-                <p key={i} className={line.tone === "ok" ? "text-fg-2" : "text-fg-3"}>
-                  {line.text}
-                </p>
-              ),
-            )}
+              );
+            })}
           </div>
         </div>
       </Reveal>
