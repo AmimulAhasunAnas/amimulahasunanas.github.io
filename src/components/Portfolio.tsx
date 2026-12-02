@@ -30,27 +30,34 @@ export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
+      <span className="ghost-word right-[-2%] top-16 text-[22vw] lg:text-[15rem]" aria-hidden>
+        SECURITY
+      </span>
       <div
-        className="aurora aurora-a -top-40 left-[8%] h-96 w-[36rem] opacity-30"
-        style={{ background: "radial-gradient(closest-side, rgba(45,212,191,0.4), transparent)" }}
+        className="aurora aurora-a -top-40 left-[8%] h-96 w-[36rem] opacity-25"
+        style={{ background: "radial-gradient(closest-side, rgba(185,28,36,0.45), transparent)" }}
         aria-hidden
       />
       <div
-        className="aurora aurora-b -top-24 right-[4%] h-80 w-[28rem] opacity-25"
-        style={{ background: "radial-gradient(closest-side, rgba(56,189,248,0.38), transparent)" }}
+        className="aurora aurora-b -top-24 right-[4%] h-80 w-[28rem] opacity-20"
+        style={{ background: "radial-gradient(closest-side, rgba(229,75,75,0.35), transparent)" }}
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
           {/* Intro — spans two columns */}
           <Reveal className="lg:col-span-2">
-            <div className="bento-card h-full">
+            <div className="bento-card offset-frame h-full">
               <p className="micro-label mb-4 flex items-center gap-2">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
                 {PERSONAL_INFO.title} · {PERSONAL_INFO.location}
               </p>
-              <h1 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                <KineticWords text={PERSONAL_INFO.shortName} />
+              <h1 className="text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
+                <KineticWords text="Amimul Ahasun" />
+                <br />
+                <span className="text-accent">
+                  <KineticWords text="Anas" />
+                </span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-2 sm:text-lg">
                 {PERSONAL_INFO.heroLine}
@@ -88,7 +95,7 @@ export function Hero() {
             <div className="bento-card flex h-full flex-col justify-between gap-6">
               <div>
                 <p className="micro-label mb-3">Current focus</p>
-                <p className="font-display text-xl font-semibold leading-snug text-fg">
+                <p className="font-display text-2xl font-semibold uppercase leading-snug tracking-wide text-fg">
                   Banking SOC detection engineering
                 </p>
                 <p className="mt-3 text-sm leading-relaxed">
@@ -196,7 +203,7 @@ export function Experience() {
             <article className="bento-card">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h3 className="flex items-center gap-2.5 text-xl">
+                  <h3 className="flex items-center gap-2.5 text-2xl">
                     <Briefcase className="h-5 w-5 text-accent" aria-hidden />
                     {job.role}
                   </h3>
@@ -243,7 +250,7 @@ export function Projects() {
                 </span>
                 <span className="chip font-mono text-[11px]">{project.period}</span>
               </div>
-              <h3 className="mt-4 text-xl leading-snug">{project.title}</h3>
+              <h3 className="mt-4 text-2xl leading-snug">{project.title}</h3>
               <p className="mt-3 text-sm leading-relaxed">{project.description}</p>
 
               {"impact" in project && project.impact ? (
@@ -254,7 +261,7 @@ export function Projects() {
                     const label = line.replace(/by \d+%/, "").replace(/\s+/g, " ").trim();
                     return (
                       <div key={line} className="rounded-2xl border border-line bg-card-2 px-3 py-3 text-center">
-                        <p className="font-display text-lg font-bold text-accent">{value}</p>
+                        <p className="font-display text-xl font-semibold text-accent">{value}</p>
                         <p className="mt-1 text-[11px] leading-tight text-fg-3">{label}</p>
                       </div>
                     );
@@ -333,13 +340,13 @@ export function Contact() {
         <div className="bento-card relative overflow-hidden">
           <div
             className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
-            style={{ background: "radial-gradient(closest-side, rgba(45,212,191,0.5), transparent)" }}
+            style={{ background: "radial-gradient(closest-side, rgba(185,28,36,0.55), transparent)" }}
             aria-hidden
           />
           <div className="relative">
             <p className="micro-label mb-3">05 — Contact</p>
-            <h2 className="max-w-xl text-3xl leading-tight sm:text-4xl">
-              Let's secure the next environment together.
+            <h2 className="max-w-xl text-4xl leading-[1.02] sm:text-5xl">
+              Let's secure the next <span className="text-accent">environment</span> together.
             </h2>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed">
               SIEM deployments, SOC build-outs, detection tuning — if it involves logs and

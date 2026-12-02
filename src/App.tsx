@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { Plus } from "lucide-react";
 import GlassNav from "./components/GlassNav";
 import ConsoleStrip from "./components/CyberConsole";
 import {
@@ -79,6 +80,13 @@ export default function App() {
         <Credentials />
         <Contact />
       </main>
+      <a
+        href="#contact"
+        aria-label="Contact"
+        className="fab fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white transition-transform duration-200 hover:scale-105 active:scale-95"
+      >
+        <Plus className="h-6 w-6" aria-hidden />
+      </a>
     </div>
   );
 }
