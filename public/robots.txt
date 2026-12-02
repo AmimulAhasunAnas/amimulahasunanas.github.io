@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://amimulahasunanas.github.io/sitemap.xml
