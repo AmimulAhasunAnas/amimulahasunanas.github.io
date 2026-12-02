@@ -51,13 +51,19 @@ export const SectionHeading: FC<{
   title: string;
   blurb?: string;
 }> = ({ index, label, title, blurb }) => {
+  const words = title.split(" ");
+  const head = words.slice(0, -1).join(" ");
+  const tail = words[words.length - 1];
   return (
     <Reveal>
       <div className="mb-8 sm:mb-10">
         <p className="micro-label mb-3">
           {index} — {label}
         </p>
-        <h2 className="text-3xl sm:text-4xl">{title}</h2>
+        <h2 className="text-4xl leading-[1.02] sm:text-5xl">
+          {head ? <>{head} </> : null}
+          <span className="text-accent">{tail}</span>
+        </h2>
         {blurb ? <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{blurb}</p> : null}
       </div>
     </Reveal>
@@ -82,7 +88,7 @@ export const LevelBar: FC<{ name: string; level: number }> = ({ name, level }) =
 export const StatCard: FC<{ value: string; label: string }> = ({ value, label }) => {
   return (
     <div className="bento-card flex flex-col justify-between gap-3">
-      <span className="font-display text-3xl font-bold text-fg sm:text-4xl">
+      <span className="font-display text-4xl font-semibold text-fg sm:text-5xl">
         <Counter value={value} />
       </span>
       <span className="text-[13px] leading-snug text-fg-2">{label}</span>

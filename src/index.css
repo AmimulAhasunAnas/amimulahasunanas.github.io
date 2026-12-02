@@ -1,24 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-/* Dark bento + Liquid Glass nav — design tokens */
+/* Henlevo-inspired system: black / white / red, condensed display type.
+   Red is rationed — logo, one headline word, primary actions, active states. */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Outfit", "Inter", sans-serif;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
 
-  --color-ink: #0b0f14;          /* page background */
-  --color-ink-2: #0e141b;        /* raised background */
-  --color-card: #12181f;         /* bento card surface */
-  --color-card-2: #161e27;       /* nested card surface */
+  --color-ink: #131315;          /* near-black charcoal field */
+  --color-ink-2: #18181a;        /* raised background */
+  --color-card: #1c1c1e;         /* card surface */
+  --color-card-2: #232326;       /* nested card surface */
   --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.14);
-  --color-fg: #e6edf3;           /* primary text */
-  --color-fg-2: #9aa7b4;         /* secondary text */
-  --color-fg-3: #67737f;         /* tertiary text */
-  --color-accent: #2dd4bf;       /* teal accent */
-  --color-accent-2: #38bdf8;     /* sky secondary */
-  --color-accent-dim: rgba(45, 212, 191, 0.12);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
+  --color-fg: #f9f9f9;           /* primary text */
+  --color-fg-2: #b8b8b8;         /* secondary text */
+  --color-fg-3: #8a8a8a;         /* tertiary text */
+  --color-accent: #e54b4b;       /* rationed red */
+  --color-accent-2: #b91c24;     /* deep crimson for large fills */
+  --color-accent-dim: rgba(229, 75, 75, 0.12);
+  --color-ghost: #1e1e20;        /* tone-on-tone ghost lettering */
 }
 
 @layer base {
@@ -28,16 +30,15 @@
 
   body {
     @apply bg-ink text-fg-2 font-sans antialiased overflow-x-hidden;
-    selection-background: rgba(45, 212, 191, 0.3);
   }
 
   ::selection {
-    background: rgba(45, 212, 191, 0.3);
-    color: #e6edf3;
+    background: rgba(229, 75, 75, 0.35);
+    color: #f9f9f9;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display font-bold tracking-tight text-fg;
+    @apply font-display font-semibold uppercase tracking-[0.04em] text-fg;
   }
 
   section {
@@ -46,19 +47,48 @@
 }
 
 @layer components {
-  /* ---------- Bento cards (content layer: opaque) ---------- */
+  /* ---------- Bento cards (content layer: opaque, sharp corners) ---------- */
   .bento-card {
-    @apply bg-card border border-line rounded-3xl p-6 sm:p-7;
+    @apply bg-card border border-line rounded-md p-6 sm:p-7;
     transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s ease;
   }
 
   .bento-card:hover {
-    border-color: rgba(45, 212, 191, 0.35);
-    background-color: #141c25;
+    border-color: rgba(229, 75, 75, 0.4);
+    background-color: #202022;
+  }
+
+  /* signature thin red frame, offset up-left around a block */
+  .offset-frame {
+    position: relative;
+  }
+
+  .offset-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(-10px, -10px);
+    border: 1px solid rgba(229, 75, 75, 0.55);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* tone-on-tone ghost word behind a section */
+  .ghost-word {
+    position: absolute;
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ghost);
+    line-height: 0.9;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
   }
 
   .micro-label {
-    @apply text-[10px] font-mono uppercase tracking-[0.3em] text-accent;
+    @apply font-display text-[11px] font-medium uppercase tracking-[0.35em] text-accent;
   }
 
   .chip {
@@ -67,8 +97,8 @@
   }
 
   .chip:hover {
-    border-color: rgba(45, 212, 191, 0.4);
-    color: #e6edf3;
+    border-color: rgba(229, 75, 75, 0.5);
+    color: #f9f9f9;
   }
 
   /* ---------- Liquid Glass (functional layer only: nav + floating CTA) ---------- */
@@ -84,23 +114,47 @@
   }
 
   .liquid-glass-strong {
-    background: linear-gradient(180deg, rgba(45, 212, 191, 0.28), rgba(45, 212, 191, 0.16));
-    -webkit-backdrop-filter: blur(18px) saturate(180%);
-    backdrop-filter: blur(18px) saturate(180%);
-    border: 1px solid rgba(45, 212, 191, 0.45);
+    background: linear-gradient(180deg, rgba(229, 75, 75, 0.85), rgba(185, 28, 36, 0.75));
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(229, 75, 75, 0.6);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.30),
-      0 10px 32px rgba(45, 212, 191, 0.18);
+      0 10px 32px rgba(185, 28, 36, 0.30);
   }
 
   .nav-link {
-    @apply rounded-full px-3.5 py-2 text-[13px] font-medium text-fg-2;
+    @apply relative rounded-full px-3.5 py-2 font-display text-[12px] font-medium uppercase tracking-[0.22em] text-fg-2;
     transition: color 0.25s ease, background-color 0.25s ease;
   }
 
   .nav-link:hover {
-    color: #e6edf3;
+    color: #f9f9f9;
     background: rgba(255, 255, 255, 0.08);
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 4px;
+    height: 1px;
+    background: #e54b4b;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* red circular floating action button with halo */
+  .fab {
+    box-shadow:
+      0 0 0 6px rgba(185, 28, 36, 0.18),
+      0 14px 36px rgba(185, 28, 36, 0.4);
   }
 
   /* ---------- Competency bars ---------- */
@@ -111,7 +165,7 @@
   .level-fill {
     height: 100%;
     border-radius: 9999px;
-    background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+    background: linear-gradient(90deg, #b91c24, #e54b4b);
     transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -129,7 +183,7 @@
 
   /* ---------- Terminal strip ---------- */
   .terminal-card {
-    @apply bg-ink-2 border border-line rounded-3xl overflow-hidden;
+    @apply bg-ink-2 border border-line rounded-md overflow-hidden;
   }
 
   .terminal-head {
@@ -204,7 +258,7 @@
     border-radius: 9999px;
     pointer-events: none;
     z-index: 1;
-    background: radial-gradient(closest-side, rgba(45, 212, 191, 0.07), transparent);
+    background: radial-gradient(closest-side, rgba(229, 75, 75, 0.06), transparent);
     will-change: transform;
   }
 
@@ -232,7 +286,7 @@
   .caret::after {
     content: "▋";
     margin-left: 2px;
-    color: #2dd4bf;
+    color: #e54b4b;
     animation: caret-blink 1s steps(1) infinite;
   }
 
@@ -276,7 +330,7 @@
   .liquid-glass-strong {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    background: #161e27;
+    background: #232326;
   }
 }
 
@@ -331,12 +385,12 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f14;
+  background: #131315;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(45, 212, 191, 0.4);
+  background: rgba(229, 75, 75, 0.5);
 }
