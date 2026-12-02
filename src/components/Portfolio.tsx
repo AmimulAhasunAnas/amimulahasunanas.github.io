@@ -22,7 +22,7 @@ import {
   CERTIFICATIONS,
   EDUCATION,
 } from "../constants";
-import { Reveal, SectionHeading, LevelBar, StatCard } from "./CyberComponents";
+import { Reveal, SectionHeading, LevelBar, StatCard, KineticWords, Tilt, Magnetic } from "./CyberComponents";
 
 /* ---------------- Hero (bento) ---------------- */
 
@@ -31,8 +31,13 @@ export function Hero() {
     <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
       <div
-        className="pointer-events-none absolute -top-32 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(closest-side, rgba(45,212,191,0.35), transparent)" }}
+        className="aurora aurora-a -top-40 left-[8%] h-96 w-[36rem] opacity-30"
+        style={{ background: "radial-gradient(closest-side, rgba(45,212,191,0.4), transparent)" }}
+        aria-hidden
+      />
+      <div
+        className="aurora aurora-b -top-24 right-[4%] h-80 w-[28rem] opacity-25"
+        style={{ background: "radial-gradient(closest-side, rgba(56,189,248,0.38), transparent)" }}
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
@@ -45,7 +50,7 @@ export function Hero() {
                 {PERSONAL_INFO.title} · {PERSONAL_INFO.location}
               </p>
               <h1 className="text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-                {PERSONAL_INFO.shortName}
+                <KineticWords text={PERSONAL_INFO.shortName} />
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-fg-2 sm:text-lg">
                 {PERSONAL_INFO.heroLine}
@@ -54,13 +59,15 @@ export function Hero() {
                 {PERSONAL_INFO.profile}
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#contact"
-                  className="liquid-glass-strong flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-fg transition-transform duration-200 active:scale-95"
-                >
-                  Get in touch
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </a>
+                <Magnetic>
+                  <a
+                    href="#contact"
+                    className="liquid-glass-strong flex min-h-[44px] items-center gap-2 rounded-full px-5 text-sm font-semibold text-fg transition-transform duration-200 active:scale-95"
+                  >
+                    Get in touch
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
+                  </a>
+                </Magnetic>
                 <a
                   href={PERSONAL_INFO.cvUrl}
                   className="flex min-h-[44px] items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-fg transition-colors duration-200 hover:border-accent/50"
@@ -113,12 +120,14 @@ export function Hero() {
                 <Wrench className="h-3.5 w-3.5" aria-hidden />
                 Security stack
               </p>
-              <div className="flex flex-wrap gap-2">
-                {SKILLS.tools.map((tool) => (
-                  <span key={tool} className="chip">
-                    {tool}
-                  </span>
-                ))}
+              <div className="marquee" aria-label={`Security stack: ${SKILLS.tools.join(", ")}`}>
+                <div className="marquee-track py-0.5">
+                  {[...SKILLS.tools, ...SKILLS.tools].map((tool, i) => (
+                    <span key={`${tool}-${i}`} className="chip shrink-0" aria-hidden={i >= SKILLS.tools.length}>
+                      {tool}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           </Reveal>
@@ -225,6 +234,7 @@ export function Projects() {
       <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
         {PROJECTS.map((project, i) => (
           <Reveal key={project.title} delay={(i % 2) * 80}>
+            <Tilt className="h-full">
             <article className="bento-card flex h-full flex-col">
               <div className="flex items-start justify-between gap-3">
                 <span className="micro-label flex items-center gap-2">
@@ -262,6 +272,7 @@ export function Projects() {
                 </div>
               ) : null}
             </article>
+            </Tilt>
           </Reveal>
         ))}
       </div>
