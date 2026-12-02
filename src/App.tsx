@@ -1,16 +1,41 @@
-import { useEffect, useRef } from "react";
+import { Suspense, lazy, memo, useEffect, useRef } from "react";
 import { Plus } from "lucide-react";
 import GlassNav from "./components/GlassNav";
 import ConsoleStrip from "./components/CyberConsole";
-import {
-  Hero,
-  Capabilities,
-  Experience,
-  Projects,
-  Credentials,
-  Contact,
-} from "./components/Portfolio";
+import { Hero, Capabilities } from "./components/Portfolio";
 import { usePrefersReducedMotion } from "./components/CyberComponents";
+
+/* Below-fold sections load as separate chunks (code splitting): the hero
+   paints first, the rest streams in behind a skeleton placeholder. */
+const Experience = lazy(() =>
+  import("./components/Sections").then((m) => ({ default: m.Experience })),
+);
+const Projects = lazy(() =>
+  import("./components/Sections").then((m) => ({ default: m.Projects })),
+);
+const Credentials = lazy(() =>
+  import("./components/Sections").then((m) => ({ default: m.Credentials })),
+);
+const Contact = lazy(() =>
+  import("./components/Sections").then((m) => ({ default: m.Contact })),
+);
+
+/* Memoized: static sections never re-render when siblings animate. */
+const HeroM = memo(Hero);
+const CapabilitiesM = memo(Capabilities);
+
+function SectionSkeleton() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-5 py-16" aria-hidden>
+      <div className="h-4 w-40 animate-pulse rounded bg-card-2" />
+      <div className="mt-4 h-10 w-2/3 animate-pulse rounded bg-card-2" />
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="h-40 animate-pulse rounded-md bg-card" />
+        <div className="h-40 animate-pulse rounded-md bg-card" />
+      </div>
+    </div>
+  );
+}
 
 /* Dark bento portfolio with a Liquid Glass navigation layer and
    motion graphics: kinetic headline, aurora drift, animated counters,
@@ -72,13 +97,15 @@ export default function App() {
       <Grain />
       <GlassNav />
       <main className="relative z-[2]">
-        <Hero />
+        <HeroM />
         <ConsoleStrip />
-        <Capabilities />
-        <Experience />
-        <Projects />
-        <Credentials />
-        <Contact />
+        <CapabilitiesM />
+        <Suspense fallback={<SectionSkeleton />}>
+          <Experience />
+          <Projects />
+          <Credentials />
+          <Contact />
+        </Suspense>
       </main>
       <a
         href="#contact"
