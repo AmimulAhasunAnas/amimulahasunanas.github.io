@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Oswald:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+/* Fonts are self-hosted via Fontsource imports in main.tsx (only the
+   weights in use; no third-party font requests). */
 
 /* Henlevo-inspired system: black / white / red, condensed display type.
    Red is rationed — logo, one headline word, primary actions, active states. */
