@@ -1,12 +1,33 @@
 export const PERSONAL_INFO = {
   name: "MD. AMIMUL AHASUN ANAS",
+  shortName: "Amimul Ahasun Anas",
   title: "Cyber Security Analyst",
+  location: "Dhaka, Bangladesh",
   mobile: "+8801737766907",
   email: "anasamimulahasun@gmail.com",
   linkedin: "https://www.linkedin.com/in/amimulahasunanas/",
+  github: "https://github.com/AmimulAhasunAnas",
   cvUrl: "/cv.pdf",
   profile: "Analytical Cyber Security Analyst dedicated to proactive defense and enterprise-grade threat mitigation. Expert in SIEM management, EDR deployment, and Vulnerability Management. A collaborative problem-solver focused on leveraging emerging security technologies to secure critical infrastructure in evolving threat landscapes.",
+  heroLine: "SIEM, SOAR and threat detection for banking and enterprise environments — Splunk and IBM QRadar, built and tuned end to end.",
 };
+
+export const STATS = [
+  { value: "20+", label: "Detection & response use cases built" },
+  { value: "+35%", label: "Threat detection rate improvement" },
+  { value: "−40%", label: "False positives after tuning" },
+  { value: "100+", label: "Servers onboarded to Splunk" },
+];
+
+export const SKILL_LEVELS = [
+  { name: "Security Information and Event Management (SIEM)", level: 95 },
+  { name: "Endpoint Detection and Response (EDR)", level: 92 },
+  { name: "Breach and Attack Simulation (BAS)", level: 89 },
+  { name: "Threat Hunting", level: 86 },
+  { name: "Vulnerability Assessment & Penetration Testing (VAPT)", level: 83 },
+  { name: "Deep Packet Inspection", level: 80 },
+  { name: "Windows/Linux Administration", level: 77 },
+];
 
 export const SKILLS = {
   technical: [
