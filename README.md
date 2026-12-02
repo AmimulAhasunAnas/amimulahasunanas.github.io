@@ -17,20 +17,5 @@ Professional portfolio website built with React, TypeScript, and Tailwind CSS. F
 - **Icons**: Lucide React
 - **Build Tool**: Vite
 
-## 💻 Local Development
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-
 ## 📄 License
 This project is licensed under the Apache-2.0 License.
