@@ -1,3 +1,4 @@
+// Portfolio content constants (stats wording updated 3 Dec 2026)
 export const PERSONAL_INFO = {
   name: "MD. AMIMUL AHASUN ANAS",
   shortName: "Amimul Ahasun Anas",
