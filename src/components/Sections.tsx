@@ -188,7 +188,7 @@ export function Contact() {
         <p>
           © {new Date().getFullYear()} {PERSONAL_INFO.shortName}, {PERSONAL_INFO.title}
         </p>
-        <p>Splunk, IBM QRadar, SOAR, threat hunting</p>
+        <p className="credits">Splunk · IBM QRadar · SOAR · Threat Hunting</p>
       </footer>
     </section>
   );

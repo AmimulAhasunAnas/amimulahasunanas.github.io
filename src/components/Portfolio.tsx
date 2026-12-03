@@ -17,8 +17,11 @@ import Watchtower from "./Watchtower";
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
-      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
-      <span className="ghost-word right-4 top-24 text-[11rem] lg:text-[13rem]" aria-hidden>
+      <div className="hero-grid cine-kenburns pointer-events-none absolute inset-0" aria-hidden />
+      <div className="cine-vignette" aria-hidden />
+      <div className="cine-bar top-0" aria-hidden />
+      <div className="cine-bar cine-bar-bottom bottom-0" aria-hidden />
+      <span className="ghost-word ghost-drift right-4 top-24 text-[11rem] lg:text-[13rem]" aria-hidden>
         SECURITY
       </span>
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
