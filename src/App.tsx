@@ -18,6 +18,7 @@ const Credentials = lazy(() =>
 const Contact = lazy(() =>
   import("./components/Sections").then((m) => ({ default: m.Contact })),
 );
+const GitHubActivity = lazy(() => import("./components/GitHubActivity"));
 
 /* Memoized: static sections never re-render when siblings animate. */
 const HeroM = memo(Hero);
@@ -66,6 +67,7 @@ export default function App() {
           <Experience />
           <Projects />
           <Credentials />
+          <GitHubActivity />
           <Contact />
         </Suspense>
       </main>

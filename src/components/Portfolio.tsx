@@ -9,9 +9,32 @@ import {
   SKILL_LEVELS,
   SKILLS,
 } from "../constants";
+import { useEffect, useState } from "react";
 import { Reveal, SectionHeading, LevelBar, StatCard, KineticWords } from "./CyberComponents";
 import Watchtower from "./Watchtower";
 import ParticleForm from "./ParticleForm";
+
+/* Live Dhaka clock for the hero strip: the SOC never sleeps, and neither
+   does the timestamp. Updates once a second, tabular numerals. */
+function DhakaClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const time = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  }).format(now);
+  return (
+    <span className="font-mono text-xs tabular-nums text-fg-2" aria-label={`Current time in Dhaka: ${time}`}>
+      DHAKA {time} +06
+    </span>
+  );
+}
 
 /* ---------------- Hero (Vesper stage over the bento system) ---------------- */
 
@@ -73,10 +96,13 @@ export function Hero() {
         <Reveal delay={140}>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
             <p className="micro-labels">Splunk · IBM QRadar · SOAR · UEBA</p>
-            <p className="flex items-center gap-2 text-sm">
-              <span className="inline-block h-2 w-2 rounded-full bg-ok" aria-hidden />
-              <span className="text-fg">Open to security engineering roles</span>
-            </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <DhakaClock />
+              <p className="flex items-center gap-2 text-sm">
+                <span className="inline-block h-2 w-2 rounded-full bg-ok" aria-hidden />
+                <span className="text-fg">Open to security engineering roles</span>
+              </p>
+            </div>
           </div>
         </Reveal>
 
