@@ -19,3 +19,4 @@ Professional portfolio website built with React, TypeScript, and Tailwind CSS. F
 
 ## 📄 License
 This project is licensed under the Apache-2.0 License.
+
