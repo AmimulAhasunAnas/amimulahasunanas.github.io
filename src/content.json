@@ -154,6 +154,18 @@
   ],
   "PROJECTS": [
     {
+      "title": "Splunk SIEM deployment, SEBL",
+      "period": "July 2026 – Present",
+      "description": "Splunk SIEM implementation for the bank, delivered with the SHI and Thakral teams. Building Dashboard Studio network-visibility dashboards over firewall, switch and router logs: top critical logs, infected hosts, high-risk attacks, top denies, admin logins and hardware issues, plus an implemented-agent tracking dashboard.",
+      "tools": [
+        "Splunk",
+        "Dashboard Studio",
+        "Firewall",
+        "Switch",
+        "Router"
+      ]
+    },
+    {
       "title": "IBM QRadar SIEM and CP4S enhancement, Pubali Bank",
       "period": "April 2026 – Present",
       "description": "The bank's QRadar and CP4S, rebuilt stronger: hardware upgrade, log sources integrated, detection content tuned.",
@@ -165,7 +177,7 @@
     },
     {
       "title": "Splunk SIEM deployment, Berger",
-      "period": "March 2026 – Present",
+      "period": "March 2026 – August 2026",
       "description": "Splunk architecture designed, then built. 100+ Windows and Linux servers onboarded, with FortiGate and Sophos firewalls, Microsoft 365, CrowdStrike, switch and router logs.",
       "impact": [
         "Increased log processing efficiency by 45%",

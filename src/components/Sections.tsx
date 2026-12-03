@@ -1,6 +1,5 @@
 import {
   Mail,
-  Phone,
   Linkedin,
   Github,
   BadgeCheck,
@@ -165,7 +164,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-4 pb-28 pt-24 sm:px-6 sm:pt-32">
       <Reveal>
         <p className="scene-eyebrow mb-4">
-          [ <span className="scene-no">06</span> — Contact ]
+          [ <span className="scene-no">05</span> — Contact ]
         </p>
         <h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
           The next environment is already logging.{" "}
@@ -187,10 +186,6 @@ export function Contact() {
             <a href={`mailto:${PERSONAL_INFO.email}`} className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
               <Mail className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
               {PERSONAL_INFO.email}
-            </a>
-            <a href={`tel:${PERSONAL_INFO.mobile}`} className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
-              <Phone className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
-              {PERSONAL_INFO.mobile}
             </a>
             <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
               <Linkedin className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
