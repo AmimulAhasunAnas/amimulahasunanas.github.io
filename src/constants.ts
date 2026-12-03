@@ -14,8 +14,8 @@ export const PERSONAL_INFO = {
 
 export const STATS = [
   { value: "20+", label: "Detection & response use cases built" },
-  { value: "+35%", label: "Threat detection rate improvement" },
-  { value: "−40%", label: "False positives after tuning" },
+  { value: "+35%", label: "Threat detection after use-case tuning" },
+  { value: "−40%", label: "False positives after rule tuning" },
   { value: "100+", label: "Servers onboarded to Splunk" },
 ];
 
