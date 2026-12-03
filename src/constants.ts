@@ -9,8 +9,8 @@ export const PERSONAL_INFO = {
   linkedin: "https://www.linkedin.com/in/amimulahasunanas/",
   github: "https://github.com/AmimulAhasunAnas",
   cvUrl: "/cv.pdf",
-  profile: "I deploy and tune Splunk and IBM QRadar for banks, build the detection use cases that run on them, and automate response with SOAR.",
-  heroLine: "SIEM, SOAR and threat detection for banking and enterprise environments. Splunk and IBM QRadar, built and tuned end to end.",
+  profile: "Detection engineering for banks. Log onboarding, correlation rules, SOAR playbooks. Tuned against production traffic until the alerts mean something.",
+  heroLine: "Banking SOCs run on logs. I build the systems that read them — Splunk and IBM QRadar, end to end.",
 };
 
 export const STATS = [
@@ -62,13 +62,13 @@ export const EXPERIENCE = [
     period: "May 2024 – Present",
     role: "Cyber Security Analyst",
     highlights: [
-      "Enhanced IBM QRadar SIEM and CP4S at Pubali Bank, including hardware upgrades and log source integration.",
-      "Deployed Splunk SIEM at Berger: 100+ servers plus firewall, switch, router, Microsoft 365 and CrowdStrike logs.",
-      "Implemented IBM QRadar QNI, CP4S and SOAR at Prime Bank PLC.",
-      "Enhanced IBM QRadar SIEM and SOAR at IFIC Bank PLC.",
-      "Integrated 5+ security systems (Trend Micro, FortiGate, SentinelOne) with QRadar for central monitoring.",
-      "Built 20+ detection and response use cases for malware, brute force and insider patterns.",
-      "Cut false positives by 40% by tuning correlation rules and building blocks.",
+      "Pubali Bank: QRadar SIEM and CP4S enhanced — hardware upgrades, log source integration.",
+      "Berger: Splunk deployed across 100+ servers, plus firewall, switch, router, Microsoft 365 and CrowdStrike logs.",
+      "Prime Bank PLC: QRadar QNI, CP4S and SOAR implemented.",
+      "IFIC Bank PLC: QRadar SIEM and SOAR enhanced.",
+      "5+ security systems integrated into QRadar — Trend Micro, FortiGate, SentinelOne among them.",
+      "20+ detection and response use cases built for malware, brute force and insider patterns.",
+      "False positives cut 40% through correlation rule and building block tuning.",
     ],
   },
   {
@@ -76,9 +76,9 @@ export const EXPERIENCE = [
     period: "November 2023 – May 2024",
     role: "System Engineer, Cyber Security",
     highlights: [
-      "Trained on EDR, QRadar SIEM and Picus BAS in a cyber range lab.",
-      "Practised threat hunting on lab incidents.",
-      "Configured Checkpoint Firewall and deep packet inspection.",
+      "EDR, QRadar SIEM and Picus BAS, trained in a cyber range lab.",
+      "Threat hunting practised on lab incidents.",
+      "Checkpoint Firewall and deep packet inspection, configured hands-on.",
     ],
   },
   {
@@ -86,8 +86,8 @@ export const EXPERIENCE = [
     period: "May 2023 – July 2023",
     role: "Data Analytics Trainee",
     highlights: [
-      "Scraped and cleaned datasets of over 100,000 records.",
-      "Built 10+ Power BI reports and dashboards.",
+      "Datasets scraped and cleaned — 100,000+ records.",
+      "10+ Power BI reports and dashboards built.",
     ],
   },
 ];
@@ -130,7 +130,7 @@ export const PROJECTS = [
   {
     title: "IBM QRadar SIEM and CP4S enhancement, Pubali Bank",
     period: "April 2026 – Present",
-    description: "Enhanced the bank's existing QRadar and CP4S deployment: hardware upgrade, log source integration and detection content tuning.",
+    description: "The bank's QRadar and CP4S, rebuilt stronger: hardware upgrade, log sources integrated, detection content tuned.",
     impact: [
       "Increased log processing efficiency by 30%",
       "Enhanced threat detection accuracy by 25%",
@@ -140,7 +140,7 @@ export const PROJECTS = [
   {
     title: "Splunk SIEM deployment, Berger",
     period: "March 2026 – Present",
-    description: "Designed the Splunk deployment architecture and implemented it. Onboarded 100+ Windows and Linux servers, FortiGate and Sophos firewalls, Microsoft 365, CrowdStrike, and switch and router logs.",
+    description: "Splunk architecture designed, then built. 100+ Windows and Linux servers onboarded, with FortiGate and Sophos firewalls, Microsoft 365, CrowdStrike, switch and router logs.",
     impact: [
       "Increased log processing efficiency by 45%",
       "Enhanced threat detection accuracy by 30%",
@@ -150,7 +150,7 @@ export const PROJECTS = [
   {
     title: "IBM QRadar QNI, CP4S and SOAR implementation, Prime Bank",
     period: "May 2025 – January 2026",
-    description: "Implemented QRadar QNI, CP4S and SOAR end to end: hardware sizing, deployment, log onboarding and detection content.",
+    description: "QRadar QNI, CP4S and SOAR, end to end: hardware sizing, deployment, log onboarding, detection content.",
     impact: [
       "Increased log processing efficiency by 30%",
       "Enhanced threat detection accuracy by 25%",
@@ -160,7 +160,7 @@ export const PROJECTS = [
   {
     title: "IBM QRadar SIEM and SOAR enhancement, IFIC Bank",
     period: "July 2024 – May 2025",
-    description: "Integrated multiple log sources and built custom parsing rules and use cases for the bank's environment.",
+    description: "Log sources integrated, custom parsing rules and use cases built for the bank's environment.",
     tools: ["IBM QRadar", "Trend Micro", "FortiGate", "SentinelOne", "SQL Server", "Cisco Firepower"],
   },
 ];
