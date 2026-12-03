@@ -63,15 +63,15 @@ export default function GlassNav() {
 
         <div className="hidden items-center gap-1 md:flex">
           {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+            <a key={link.href} href={link.href} className="nav-micro">
               {link.label}
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" className="btn-primary px-4 text-[13px]">
-            Contact
+          <a href="#contact" className="btn-nav-outline">
+            Contact ·
           </a>
           <button
             type="button"

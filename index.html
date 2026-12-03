@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <!-- CSP: inline styles limited to the hashed skeleton block + style attributes; recompute the hash if the skeleton CSS changes. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'sha256-Hcd0g/umgPIekXM/t5kGyIoiHtpigUkUxpTeLARe7lg='; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Amimul Ahasun Anas | Cyber Security Analyst Portfolio</title>
     <meta name="description" content="Portfolio of MD. AMIMUL AHASUN ANAS, a Cyber Security Analyst specializing in SIEM, SOAR, EDR, and Threat Hunting for banking and enterprise environments." />

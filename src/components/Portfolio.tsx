@@ -80,8 +80,8 @@ export function Hero() {
           </div>
         </Reveal>
 
-        {/* Stats row: four across, no orphan */}
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        {/* Stats strip: numerals on the open stage, hairline dividers */}
+        <div className="stat-strip mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((stat, i) => (
             <Reveal key={stat.label} delay={i * 70}>
               <StatCard value={stat.value} label={stat.label} />
@@ -99,7 +99,7 @@ export function Hero() {
                   Banking SOC detection engineering
                 </p>
                 <p className="mt-3 text-sm leading-relaxed">
-                  QRadar and Splunk deployments, SOAR automation, and detection use cases tuned
+                  QRadar and Splunk deployments. SOAR automation. Detection use cases tuned
                   against real banking traffic.
                 </p>
               </div>
@@ -124,8 +124,8 @@ export function Hero() {
                 ))}
               </ul>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-fg-3">
-                Detection content built and tuned end to end: log onboarding, parsing, correlation
-                rules, and SOAR playbooks measured against production banking traffic.
+                Every tool here earns its place the same way: it feeds the SIEM, or it proves the
+                SIEM works.
               </p>
             </div>
           </Reveal>
@@ -141,38 +141,32 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
       <SectionHeading
+        scene="01"
         title="Capabilities"
-        blurb="Core competencies measured against production banking environments. SIEM first, with EDR, attack simulation and hunting around it."
+        blurb="Measured on production banking traffic, not in a lab. SIEM first. Everything else exists to make the SIEM smarter."
       />
-      <div className="grid gap-4 sm:gap-5 lg:grid-cols-5">
+      <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
         <Reveal className="lg:col-span-3">
-          <div className="bento-card h-full space-y-6">
+          <div className="space-y-7">
             {SKILL_LEVELS.map((skill, i) => (
               <LevelBar key={skill.name} name={skill.name} level={skill.level} lead={i === 0} />
             ))}
           </div>
         </Reveal>
         <Reveal delay={90} className="lg:col-span-2">
-          <div className="bento-card h-full">
-            <p className="card-label mb-4">What this covers</p>
-            <ul className="space-y-3.5 text-sm leading-relaxed">
-              <li>
-                <span className="font-medium text-fg">SIEM engineering</span>: log onboarding,
-                parsing rules, building blocks and correlation content for QRadar and Splunk.
-              </li>
-              <li>
-                <span className="font-medium text-fg">Detection & response</span>: use cases for
-                malware, brute force and insider patterns, tuned to cut false positives.
-              </li>
-              <li>
-                <span className="font-medium text-fg">SOAR automation</span>: CP4S and SOAR
-                playbooks that shorten incident response time.
-              </li>
-              <li>
-                <span className="font-medium text-fg">Validation</span>: BAS with Picus and
-                vulnerability assessment to prove controls actually fire.
-              </li>
-            </ul>
+          <p className="micro-labels mb-2">[ What this covers ]</p>
+          <div>
+            {[
+              ["SIEM engineering", "Log onboarding, parsing, building blocks and correlation content for QRadar and Splunk."],
+              ["Detection & response", "Use cases for malware, brute force and insider patterns. Tuned until false positives fall."],
+              ["SOAR automation", "CP4S and SOAR playbooks that cut incident response time."],
+              ["Validation", "BAS with Picus and vulnerability assessment. Controls are proven, not assumed."],
+            ].map(([head, body]) => (
+              <div key={head} className="vesper-row">
+                <p className="font-display text-lg font-medium text-fg">{head}</p>
+                <p className="mt-1.5 text-sm leading-relaxed">{body}</p>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>

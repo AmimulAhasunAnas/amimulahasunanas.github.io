@@ -45,18 +45,30 @@ export const Reveal: FC<{
   );
 };
 
-/* Plain professional heading: the section name is the heading.
-   No numbered eyebrow, no coloured tail word. */
+/* Vesper scene heading: bracketed mono eyebrow, oversized title,
+   blurb set right like the template's bottom-right paragraph. */
 export const SectionHeading: FC<{
   title: string;
   blurb?: string;
-}> = ({ title, blurb }) => {
+  scene?: string;
+}> = ({ title, blurb, scene }) => {
   return (
     <Reveal>
-      <div className="mb-8 sm:mb-10">
-        <h2 className="text-4xl leading-[1.02] sm:text-5xl">{title}</h2>
+      <div className="mb-10 sm:mb-14">
+        <p className="scene-eyebrow mb-4">
+          [ {scene ? <span className="scene-no">{scene}</span> : null}
+          {scene ? " — " : ""}
+          {title} ]
+        </p>
+        <div className="grid items-end gap-4 lg:grid-cols-5">
+          <h2 className="text-5xl leading-[0.98] sm:text-6xl lg:col-span-3">{title}</h2>
+          {blurb ? (
+            <p className="max-w-md text-[15px] leading-relaxed text-fg-2 lg:col-span-2 lg:justify-self-end">
+              {blurb}
+            </p>
+          ) : null}
+        </div>
         <span className="scene-line" aria-hidden />
-        {blurb ? <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{blurb}</p> : null}
       </div>
     </Reveal>
   );
@@ -80,13 +92,14 @@ export const LevelBar: FC<{ name: string; level: number; lead?: boolean }> = ({ 
   );
 };
 
+/* Vesper stat: numeral on the open stage, label beneath, no box. */
 export const StatCard: FC<{ value: string; label: string }> = ({ value, label }) => {
   return (
-    <div className="bento-card flex h-full flex-col justify-between gap-3">
-      <span className="font-display text-4xl font-medium tabular-nums text-fg sm:text-5xl">
+    <div className="flex h-full flex-col gap-2">
+      <span className="font-display text-5xl font-medium tabular-nums text-fg sm:text-6xl">
         <Counter value={value} />
       </span>
-      <span className="text-sm leading-snug text-fg-2">{label}</span>
+      <span className="max-w-[16rem] text-sm leading-snug text-fg-2">{label}</span>
     </div>
   );
 };
