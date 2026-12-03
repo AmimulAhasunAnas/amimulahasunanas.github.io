@@ -7,14 +7,14 @@ import {initRum} from './rum.ts';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
 import '@fontsource/oswald/latin-500.css';
-import '@fontsource/oswald/latin-600.css';
-import '@fontsource/oswald/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/jetbrains-mono/latin-700.css';
 import './index.css';
+
+/* Hidden-at-rest motion states apply only when JS runs (Hallmark gate 62).
+   Added before render; the skeleton covers first paint, so no flash. */
+document.documentElement.classList.add('js');
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

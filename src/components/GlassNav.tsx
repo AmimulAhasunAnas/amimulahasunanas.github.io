@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Shield, Menu, X, ArrowUpRight } from "lucide-react";
+import { Shield, Menu, X } from "lucide-react";
 import { PERSONAL_INFO } from "../constants";
-import { Magnetic } from "./CyberComponents";
 
 /* Liquid Glass navigation — glass lives on the functional layer only.
    Content scrolls underneath and refracts through the capsule. */
@@ -43,7 +42,7 @@ export default function GlassNav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
         aria-label="Primary"
-        className={`liquid-glass relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-full py-2 pl-4 pr-2 transition-all duration-300 ${
+        className={`liquid-glass relative mx-auto flex max-w-6xl items-center justify-between gap-2 overflow-hidden rounded-full py-2 pl-4 pr-2 transition-shadow duration-300 ${
           scrolled ? "shadow-2xl" : ""
         }`}
       >
@@ -54,10 +53,10 @@ export default function GlassNav() {
           style={{ transform: "scaleX(0)" }}
         />
         <a href="#top" className="flex min-h-[44px] items-center gap-2.5" aria-label={`${PERSONAL_INFO.shortName} — home`}>
-          <span className="liquid-glass-strong flex h-9 w-9 items-center justify-center rounded-full">
-            <Shield className="h-4.5 w-4.5 text-accent" aria-hidden />
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent-2">
+            <Shield className="h-4.5 w-4.5 text-fg" aria-hidden />
           </span>
-          <span className="hidden font-display text-[15px] font-semibold text-fg min-[420px]:block">
+          <span className="hidden font-display text-[15px] font-medium text-fg min-[420px]:block">
             {PERSONAL_INFO.shortName}
           </span>
         </a>
@@ -71,15 +70,9 @@ export default function GlassNav() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Magnetic>
-            <a
-              href="#contact"
-              className="liquid-glass-strong flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold text-fg transition-transform duration-200 active:scale-95"
-            >
-              Contact
-              <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-          </Magnetic>
+          <a href="#contact" className="btn-primary px-4 text-[13px]">
+            Contact
+          </a>
           <button
             type="button"
             className="nav-link flex h-11 w-11 items-center justify-center md:hidden"
