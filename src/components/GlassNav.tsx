@@ -9,7 +9,7 @@ const LINKS = [
   { href: "#capabilities", label: "Capabilities" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#credentials", label: "Credentials" },
+  { href: "#credentials", label: "Certifications" },
 ];
 
 export default function GlassNav() {
