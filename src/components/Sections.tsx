@@ -14,6 +14,7 @@ import {
   EDUCATION,
 } from "../constants";
 import { Reveal, SectionHeading } from "./CyberComponents";
+import ContactForm from "./ContactForm";
 
 /* Below-fold sections in the Vesper system: open stage, hairline rows,
    oversized numerals. Split into their own chunk and lazy-loaded from
@@ -164,45 +165,49 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-6xl px-4 pb-28 pt-24 sm:px-6 sm:pt-32">
       <Reveal>
         <p className="scene-eyebrow mb-4">
-          [ <span className="scene-no">05</span> — Contact ]
+          [ <span className="scene-no">06</span> — Contact ]
         </p>
         <h2 className="max-w-3xl text-5xl leading-[0.98] sm:text-6xl lg:text-7xl">
           The next environment is already logging.{" "}
           <span className="text-accent">Make sure someone is watching.</span>
         </h2>
-        <div className="mt-8 grid items-end gap-6 border-t border-line pt-6 lg:grid-cols-5">
-          <p className="max-w-md text-[15px] leading-relaxed text-fg-2 lg:col-span-3">
-            SIEM deployments. SOC build-outs. Detection tuning. If it produces logs, it can be
-            watched. If it can be watched, it can be defended.
-          </p>
-          <div className="flex flex-wrap gap-3 lg:col-span-2 lg:justify-end">
-            <a href={`mailto:${PERSONAL_INFO.email}`} className="btn-primary">
-              <Mail className="h-4 w-4" aria-hidden />
-              Send request
+        <p className="mt-6 max-w-md text-[15px] leading-relaxed text-fg-2">
+          SIEM deployments. SOC build-outs. Detection tuning. If it produces logs, it can be
+          watched. If it can be watched, it can be defended.
+        </p>
+      </Reveal>
+
+      <div className="mt-10 grid gap-10 border-t border-line pt-8 lg:grid-cols-5 lg:gap-14">
+        <Reveal className="lg:col-span-3">
+          <ContactForm />
+        </Reveal>
+        <Reveal delay={90} className="lg:col-span-2">
+          <p className="micro-labels mb-2">[ Direct ]</p>
+          <div>
+            <a href={`mailto:${PERSONAL_INFO.email}`} className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
+              <Mail className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
+              {PERSONAL_INFO.email}
+            </a>
+            <a href={`tel:${PERSONAL_INFO.mobile}`} className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
+              <Phone className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
+              {PERSONAL_INFO.mobile}
+            </a>
+            <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
+              <Linkedin className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
+              LinkedIn
+              <ArrowUpRight className="h-3.5 w-3.5 text-fg-3" aria-hidden />
+            </a>
+            <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="vesper-row flex items-center gap-3 text-sm font-medium text-fg">
+              <Github className="h-4 w-4 shrink-0 text-fg-3" aria-hidden />
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5 text-fg-3" aria-hidden />
             </a>
           </div>
-        </div>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href={`mailto:${PERSONAL_INFO.email}`} className="btn-outline">
-            <Mail className="h-4 w-4" aria-hidden />
-            {PERSONAL_INFO.email}
-          </a>
-          <a href={`tel:${PERSONAL_INFO.mobile}`} className="btn-outline">
-            <Phone className="h-4 w-4" aria-hidden />
-            {PERSONAL_INFO.mobile}
-          </a>
-          <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="btn-outline">
-            <Linkedin className="h-4 w-4" aria-hidden />
-            LinkedIn
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-          <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="btn-outline">
-            <Github className="h-4 w-4" aria-hidden />
-            GitHub
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-        </div>
-      </Reveal>
+          <p className="mt-5 text-sm leading-relaxed text-fg-3">
+            The form reaches the same inbox. Use whichever is faster for you.
+          </p>
+        </Reveal>
+      </div>
 
       <footer className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-xs text-fg-3">
         <p>
