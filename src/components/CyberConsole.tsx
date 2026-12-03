@@ -61,15 +61,12 @@ export default function ConsoleStrip() {
       <Reveal>
         <div className="terminal-card" ref={ref}>
           <div className="terminal-head">
-            <span className="terminal-dot bg-[#ff5f57]" aria-hidden />
-            <span className="terminal-dot bg-[#febc2e]" aria-hidden />
-            <span className="terminal-dot bg-[#28c840]" aria-hidden />
-            <span className="ml-2 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-3">
+            <span className="flex items-center gap-2 font-mono text-xs text-fg-3">
               <Terminal className="h-3.5 w-3.5" aria-hidden />
               soc-console
             </span>
           </div>
-          <div className="min-h-[132px] space-y-1.5 px-5 py-5 font-mono text-[12.5px] leading-relaxed sm:text-[13px]">
+          <div className="min-h-[132px] space-y-1.5 px-5 py-5 font-mono text-[13px] leading-relaxed">
             {LINES.map((line, i) => {
               const text = line.text.slice(0, shown[i]);
               const typing = i === activeLine;
