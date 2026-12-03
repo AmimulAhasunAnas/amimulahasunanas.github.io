@@ -407,6 +407,28 @@
     text-transform: uppercase;
     font-size: 10.5px;
   }
+
+  /* ---------- Vesper stage (GetLayers template, adapted on-system) ---------- */
+
+  /* mono micro-labels, Vesper's bottom-strip voice */
+  .micro-labels {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fg-3);
+  }
+
+  .vesper-stage {
+    position: relative;
+  }
+
+  .vesper-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-height: 460px;
+  }
 }
 
 /* ---------- Accessibility fallbacks (Liquid Glass rules) ---------- */
