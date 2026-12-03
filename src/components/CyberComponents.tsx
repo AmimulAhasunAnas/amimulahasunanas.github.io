@@ -55,6 +55,7 @@ export const SectionHeading: FC<{
     <Reveal>
       <div className="mb-8 sm:mb-10">
         <h2 className="text-4xl leading-[1.02] sm:text-5xl">{title}</h2>
+        <span className="scene-line" aria-hidden />
         {blurb ? <p className="mt-3 max-w-2xl text-[15px] leading-relaxed">{blurb}</p> : null}
       </div>
     </Reveal>
