@@ -141,16 +141,77 @@
     }
   ],
   "CERTIFICATIONS": [
-    "Splunk Core Certified Power User",
-    "Certified in Cybersecurity (CC) - ISC²",
-    "Tenable Vulnerability Management",
-    "IBM Cyber Threat Management",
-    "Tenable Cloud Security Administrator",
-    "CyberOps Associate",
-    "Ethical Hacker",
-    "Network Defense",
-    "Endpoint Security",
-    "Cybersecurity Fundamentals"
+    {
+      "group": "Splunk",
+      "items": [
+        "Splunk Core Certified Power User",
+        "Splunk Accredited Technical Selling Foundations (Partner)",
+        "Splunk Accredited Distribution Sales Engineer",
+        "Splunk Accredited Distribution Sales Specialist",
+        "Splunk Accredited Managed Service Provider",
+        "Splunk Accredited Splunk Cloud and Enterprise Developer",
+        "Splunk Accredited Sales Rep I",
+        "Splunk Accredited Sales Rep II",
+        "Splunk Accredited Security Sales Rep I",
+        "Splunk Accredited Observability Sales Rep I",
+        "Splunk Enterprise Security Knowledge Check",
+        "Introduction to Splunk SOAR",
+        "Developing SOAR Playbooks",
+        "Introduction to Splunk Infrastructure Monitoring",
+        "Elective Path — AppDynamics",
+        "Elective Path — Infrastructure Monitoring",
+        "Elective Path — ITSI",
+        "Elective Path — Synthetic Monitoring",
+        "Getting Started with Insights Suite for Splunk (IS4S)",
+        "Introducing Insights Suite for Splunk (IS4S)",
+        "Knowledge Check — Position Splunk Attack Analyzer",
+        "Knowledge Check — Sell Splunk Attack Analyzer"
+      ]
+    },
+    {
+      "group": "Cisco",
+      "items": [
+        "CyberOps Associate",
+        "Junior Cybersecurity Analyst Career Path",
+        "Cyber Threat Management",
+        "Ethical Hacker",
+        "Endpoint Security",
+        "Network Defense",
+        "Network Support and Security",
+        "Network Technician Career Path",
+        "Network Addressing and Basic Troubleshooting",
+        "Networking Basics",
+        "Networking Devices and Basic Configuration",
+        "Cybersecurity Essentials",
+        "Introduction to Cybersecurity"
+      ]
+    },
+    {
+      "group": "ISC²",
+      "items": [
+        "Certified in Cybersecurity (CC)"
+      ]
+    },
+    {
+      "group": "IBM",
+      "items": [
+        "Cyber Threat Management"
+      ]
+    },
+    {
+      "group": "Tenable",
+      "items": [
+        "Tenable Cloud Security Administrator",
+        "Vulnerability Management — SE"
+      ]
+    },
+    {
+      "group": "More",
+      "items": [
+        "Cyber Pro — PurpleSynapz",
+        "GenAI for Executives & Business Leaders"
+      ]
+    }
   ],
   "PROJECTS": [
     {

@@ -127,13 +127,20 @@ export function Credentials() {
       />
       <div className="grid gap-10 lg:grid-cols-5 lg:gap-14">
         <Reveal className="lg:col-span-3">
-          <p className="micro-labels mb-2">[ Certifications · {CERTIFICATIONS.length} ]</p>
-          <div className="grid gap-x-10 sm:grid-cols-2">
-            {CERTIFICATIONS.map((cert) => (
-              <p key={cert} className="cert-row">
-                <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-fg-3" aria-hidden />
-                <span className="font-medium text-fg">{cert}</span>
-              </p>
+          <p className="micro-labels mb-2">[ Certifications · {CERTIFICATIONS.reduce((n, g) => n + g.items.length, 0)} ]</p>
+          <div className="space-y-8">
+            {CERTIFICATIONS.map((g) => (
+              <div key={g.group}>
+                <p className="micro-labels mb-2">{g.group} · {g.items.length}</p>
+                <div className="grid gap-x-10 sm:grid-cols-2">
+                  {g.items.map((cert) => (
+                    <p key={cert} className="cert-row">
+                      <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-fg-3" aria-hidden />
+                      <span className="font-medium text-fg">{cert}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </Reveal>
